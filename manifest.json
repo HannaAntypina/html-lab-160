@@ -1,0 +1,20 @@
+{
+  "name": "HTML Лабораторія — Інтерактивний практикум",
+  "short_name": "HTML Лабораторія",
+  "description": "Інтерактивний тренажер з HTML та CSS для учнів (працює офлайн).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10191f",
+  "theme_color": "#121e25",
+  "lang": "uk",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

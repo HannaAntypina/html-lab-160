@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML Лабораторія — Інтерактивний практикум</title>
+<meta name="theme-color" content="#121e25">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HTML Лабораторія">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<style>
+:root{color-scheme:dark;--bg:#10191f;--panel:#17242c;--line:#2c414c;--ink:#f1f6f5;--muted:#b0c3c9;--green:#d8f883;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{width:100%;max-width:100%;min-height:100%;margin:0;padding:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;display:flex;flex-direction:column}
+button,a,summary{touch-action:manipulation}button{font:inherit;cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c7f683;outline-offset:3px}a{color:var(--green)}[hidden]{display:none!important}
+header{width:100%;border-bottom:1px solid var(--line);background:#121e25}
+.wrap{width:100%;max-width:100%;padding-inline:clamp(12px,2vw,28px);margin:0 auto}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.025em}.brand code{padding:4px 9px;border-radius:7px;background:var(--green);color:#142010;font-size:1rem}
+.header-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.student-badge{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:8px;background:#1c2d36;border:1px solid #354e5a;font-size:.86rem;color:#dfecee}
+.student-badge strong{color:var(--green)}
+.edit-student{background:transparent;border:0;color:var(--muted);padding:2px 5px;font-size:.82rem;text-decoration:underline}
+.edit-student:hover{color:var(--ink)}
+.progress{display:flex;align-items:center;gap:10px;color:var(--muted);font:.83rem var(--mono)}progress{width:90px;height:7px;accent-color:var(--green)}
+.layout{flex:1;display:grid;grid-template-columns:246px minmax(0,1fr);gap:24px;padding-block:22px 34px}
+aside{align-self:start}nav.menu{display:grid;gap:5px}nav.menu h2{margin:0 0 9px;color:var(--muted);font-size:.87rem}nav.menu button{display:grid;grid-template-columns:25px 1fr 16px;text-align:left;align-items:center;gap:6px;padding:10px 9px;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--muted);font-size:.9rem}nav.menu button:hover{background:var(--panel)}nav.menu button[aria-current=true]{background:#26372c;border-color:#4d6343;color:var(--green);font-weight:700}.num{font:.78rem var(--mono)}.done{color:var(--green);font-weight:700}.menu .project-nav{margin-top:12px;border-color:var(--line)}.aside-note{border-top:1px solid var(--line);margin-top:20px;padding-top:15px;color:var(--muted);font-size:.83rem}
+.cert-sidebar-btn{width:100%;margin-top:14px;padding:11px 12px;border-radius:9px;border:1px solid #638252;background:linear-gradient(135deg,#243a2b,#1c3034);color:var(--green);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.cert-sidebar-btn:hover{filter:brightness(1.15)}
+main{min-width:0;width:100%}
+.hero{padding:20px 24px;margin-bottom:16px;border:1px solid #3c5758;border-radius:15px;background:radial-gradient(ellipse at 100% 0%,#2e4840,transparent 66%),#1a2d33}.eyebrow{color:var(--green);font:.78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}h1{margin:0 0 8px;line-height:1.12;font-size:clamp(1.75rem,3.8vw,2.6rem);letter-spacing:-.045em}.hero p:last-child{margin:0;max-width:75ch;color:#d1e1e2}
+.lesson{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.card,.workbench{border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}.card{padding:15px 18px}.card h2{font-size:1rem;margin:0 0 5px}.card p{font-size:.95rem;margin:0;color:#d1dfe1}.card strong{color:var(--green)}p code,li code{background:#233941;color:#e7f7bd;border-radius:4px;padding:1px 4px;font-size:.91em;overflow-wrap:anywhere}
+.workbench{overflow:hidden;width:100%}.tools,.bottom,.result,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 13px}.tools{justify-content:space-between}.panelname{font-size:.85rem;color:var(--muted);font-weight:700}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{padding:7px 11px;border-radius:7px;border:1px solid #49616c;background:#20333d;color:var(--ink);font-size:.87rem;font-weight:650}.btn:hover{filter:brightness(1.17)}.primary{background:var(--green);color:#172414;border-color:var(--green)}.tabs{border-top:1px solid var(--line)}.tabs button{font-family:var(--mono)}.tabs [aria-current=true]{color:var(--green);border-color:#93ae62;background:#26372c}
+.editgrid{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line)}.editor,.preview{min-width:0}.editor{background:#0c151c}.preview{border-left:1px solid var(--line);background:#15222a}.editor-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);background:#101c24}.editor-head .pane-label{border-bottom:0}.snippet-bar{display:flex;gap:4px;padding:4px 8px;overflow-x:auto;max-width:100%;scrollbar-width:thin}.snippet-btn{padding:5px 9px;min-height:34px;border-radius:6px;border:1px solid #354e5a;background:#182933;color:#d8f883;font:600 13px var(--mono);white-space:nowrap}.snippet-btn:active{background:#2c4637}.pane-label{display:block;padding:8px 12px;border-bottom:1px solid var(--line);font:.79rem var(--mono);color:#b2c6ce}.preview .pane-label{background:#1b2c34}textarea{display:block;width:100%;height:clamp(315px,42vh,520px);resize:vertical;padding:12px;border:0;background:#0c151c;color:#e0f4e7;font:15px/1.58 var(--mono);tab-size:2;outline-offset:-3px!important}iframe{background:#fcfefd;display:block;width:100%;height:clamp(315px,42vh,520px);border:0}.result{display:block;border-bottom:1px solid var(--line);color:#c8d8dd;font-size:.9rem}.result p,.result ul{margin:0}.result ul{padding-left:22px}.result .ok{color:var(--green)}.result .needs{color:#ffd396}.bottom{justify-content:space-between}.next-actions{display:flex;flex-wrap:wrap;gap:6px}.helper{margin-top:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 14px;-webkit-user-select:none;user-select:none}.helper summary{cursor:pointer;color:#d3e2e4;font-weight:650;font-size:.9rem;min-height:36px;display:flex;align-items:center}.helper p{font-size:.9rem;margin:7px 0}.helper pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c151c;color:#e0f4e7;padding:11px;font:.85rem/1.5 var(--mono);border-radius:6px;-webkit-user-select:none;user-select:none}.project-links{margin:10px 0 0;font-size:.87rem}.footer{color:var(--muted);font-size:.81rem;padding-top:13px}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(8,14,18,.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.modal-card{width:100%;max-width:480px;background:var(--panel);border:1px solid #45626e;border-radius:16px;padding:24px 26px;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.modal-card.cert-modal{max-width:860px;padding:22px}
+.modal-card h2{margin:0 0 8px;font-size:1.45rem;letter-spacing:-.03em}
+.modal-card p{margin:0 0 18px;color:#c9dbde;font-size:.94rem}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.86rem;font-weight:650;color:#d5e4e6;margin-bottom:6px}
+.field input,.field select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #49616c;background:#0e171e;color:var(--ink);font:inherit}
+.field-error{color:#ffb296;font-size:.84rem;margin-top:6px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+.cert-preview-wrap{width:100%;overflow-x:auto;border-radius:10px;border:1px solid #3c5758;background:#0c151c;padding:10px;display:flex;justify-content:center}
+#cert-canvas{max-width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cert-note{font-size:.84rem;color:var(--muted);margin-top:10px;text-align:center}
+
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:16px;padding-top:14px}nav.menu{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:thin}nav.menu h2{display:none}nav.menu button{flex:0 0 auto;border-color:var(--line);padding:9px 11px;min-height:42px;grid-template-columns:22px auto 14px;white-space:nowrap}.menu .project-nav{margin-top:0}.aside-note{display:none}.cert-sidebar-btn{margin-top:8px;min-height:44px}}
+@media(max-width:640px){.wrap{padding-inline:10px}header .wrap{gap:8px;padding-block:10px}.brand{gap:6px;font-size:.95rem}.brand code{padding:3px 7px}.header-right{width:100%;justify-content:space-between;gap:8px}.student-badge{font-size:.8rem;padding:4px 8px}progress{width:64px}.hero{padding:15px 16px}.lesson,.editgrid{grid-template-columns:1fr}.card{padding:13px 15px}.preview{border-left:0;border-top:1px solid var(--line)}.tools{padding:9px 10px}.actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.actions #check{grid-column:1/-1}.btn{min-height:44px;padding:9px 12px;font-size:.9rem;justify-content:center;display:inline-flex;align-items:center}textarea{height:245px;font-size:16px;padding:10px}iframe{height:265px}.bottom{flex-direction:column;align-items:stretch;gap:8px}.next-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.next-actions:last-child:has(> :only-child){grid-template-columns:1fr}.snippet-btn{min-height:38px;padding:6px 10px;font-size:14px}.modal-card{padding:18px 16px}.field input{font-size:16px;min-height:44px}}
+@media print{body>*:not(#cert-modal){display:none!important}#cert-modal{position:static;background:#fff;padding:0}#cert-modal .modal-card{border:0;box-shadow:none;background:#fff;padding:0;max-width:100%}#cert-modal h2,#close-cert,#cert-status-note,#cert-modal .modal-actions{display:none!important}.cert-preview-wrap{border:0;background:#fff;padding:0}}
+</style>
+</head>
+<body>
+
+<div class="modal-backdrop" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+  <div class="modal-card">
+    <p class="eyebrow">Ліцей № 160 · Інформатика</p>
+    <h2 id="welcome-title">Реєстрація в HTML Лабораторії</h2>
+    <p>Введіть свої дані перед початком роботи — вони автоматично з’являться у вашому іменному сертифікаті після проходження практикуму.</p>
+    <form id="student-form" novalidate>
+      <div class="field">
+        <label for="student-surname">Прізвище</label>
+        <input id="student-surname" name="surname" type="text" placeholder="Наприклад: Коваленко" required autocomplete="family-name">
+      </div>
+      <div class="field">
+        <label for="student-name">Ім’я</label>
+        <input id="student-name" name="name" type="text" placeholder="Наприклад: Олена" required autocomplete="given-name">
+      </div>
+      <div class="field">
+        <label for="student-class">Клас</label>
+        <input id="student-class" name="className" type="text" placeholder="Наприклад: 8-А або 9-Б" required>
+      </div>
+      <div class="field-error" id="student-error" hidden></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn primary">Розпочати практикум</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+  <div class="modal-card cert-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+      <h2 id="cert-modal-title" style="margin:0">Ваш сертифікат про проходження курсу</h2>
+      <button type="button" class="btn" id="close-cert">Закрити</button>
+    </div>
+    <div class="cert-preview-wrap">
+      <canvas id="cert-canvas" width="1200" height="850"></canvas>
+    </div>
+    <p class="cert-note" id="cert-status-note"></p>
+    <div class="modal-actions" style="justify-content:center">
+      <button type="button" class="btn primary" id="download-cert-png">Завантажити сертифікат (PNG)</button>
+      <button type="button" class="btn" id="print-cert-btn">Роздрукувати / Зберегти в PDF</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><code>&lt;/&gt;</code> HTML Лабораторія</div>
+    <div class="header-right"><button type="button" class="btn" id="install-pwa-btn" hidden style="padding:5px 10px;font-size:.82rem;border-color:#638252;color:#d8f883">Встановити додаток</button>
+      <div class="student-badge" id="student-badge" hidden>
+        <span>Учень: <strong id="badge-text"></strong></span>
+        <button type="button" class="edit-student" id="edit-student-btn" title="Змінити прізвище, ім’я або клас">Змінити</button>
+      </div>
+      <div class="progress">
+        <span id="progress-label">0 / 10</span>
+        <progress id="progress" max="10" value="0" aria-label="Виконані завдання"></progress>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+<aside>
+  <nav class="menu" id="menu" aria-label="Модулі курсу"></nav>
+  <button type="button" class="cert-sidebar-btn" id="open-cert-sidebar">Отримати сертифікат</button>
+  <p class="aside-note">Після практики відкрийте фінальний проєкт і з’єднайте три HTML-файли в один сайт.</p>
+</aside>
+<main>
+<section class="hero" aria-labelledby="title"><p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1><p id="intro"></p></section>
+<div class="lesson"><section class="card"><h2>Як це працює</h2><p id="theory"></p></section><section class="card"><h2>Ваше завдання</h2><p id="task"></p></section></div>
+<section class="workbench" aria-label="Тренажер HTML"><div class="tools"><span class="panelname">Практикум HTML</span><div class="actions"><button class="btn" id="reset">Скинути код</button><button class="btn" id="run">Оновити перегляд</button><button class="btn primary" id="check">Перевірити</button></div></div>
+<div class="tabs" id="tabs" aria-label="Файли проєкту" hidden></div>
+<div class="editgrid"><div class="editor"><div class="editor-head"><label class="pane-label" id="filename" for="code">HTML</label><div class="snippet-bar" id="snippet-bar" aria-label="Швидка вставка символів і тегів"></div></div><textarea id="code" wrap="soft" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-describedby="task"></textarea></div><div class="preview"><span class="pane-label">Результат у браузері</span><iframe id="preview" sandbox="allow-scripts allow-forms" title="Попередній перегляд HTML" referrerpolicy="no-referrer"></iframe></div></div>
+<div id="feedback" class="result" role="status" hidden></div>
+<div class="bottom">
+  <div class="next-actions"><button class="btn" id="prev">Попередня тема</button><button class="btn" id="next">Наступна тема</button></div>
+  <div class="next-actions">
+    <button class="btn" id="open-cert-bottom" hidden>Отримати сертифікат</button>
+    <button class="btn primary" id="download" hidden>Завантажити сайт (.zip)</button>
+  </div>
+</div></section>
+<details class="helper" id="hint-box"><summary>Підказка та приклад</summary><p id="hint"></p><pre id="sample"></pre></details>
+<div class="project-links" id="project-help" hidden>Розпакуйте архів і відкрийте <code>index.html</code>. Перевірте переходи, відео та форму. Для здачі завантажте ZIP у завдання в HUMAN або надішліть його способом, який вказав учитель.</div>
+<div class="footer" id="storage-note"></div>
+</main></div>
+
+<script>
+'use strict';
+const originalMedia = { 'map.webp': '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', 'demo.mp4': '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' };
+const media = Object.fromEntries(Object.entries(originalMedia).map(([name, data]) =>
+  [name, 'data:'+(name.endsWith('webp')?'image/webp':'video/mp4')+';base64,'+data]));
+const $ = id => document.getElementById(id);
+const markup = (title, body) => '<!doctype html>\n<html lang="uk">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>'+title+'</title>\n</head>\n<body>\n'+body+'\n</body>\n</html>';
+const esc = str => str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const explain = str => str.split(/(`[^`]+`)/g).map(part => part.startsWith('`') ? '<code>'+esc(part.slice(1,-1))+'</code>' : esc(part)).join('');
+const textOf = element => element?.textContent.trim() || '';
+const nonempty = (doc, selector) => [...doc.querySelectorAll(selector)].some(element => textOf(element));
+const rule = (label, test) => ({label, test});
+const heading = rule('Додайте заголовок <h1> з текстом.', d=>nonempty(d,'h1'));
+const paragraph = rule('Додайте абзац <p> з текстом.', d=>nonempty(d,'p'));
+const image = rule('Додайте <img> із джерелом src і змістовним alt.', d=>[...d.querySelectorAll('img[src][alt]')].some(e=>e.getAttribute('src').trim() && e.alt.trim()));
+const table = rule('Створіть таблицю з підписом <caption>, заголовками <th> і щонайменше двома рядками даних.', d=>[...d.querySelectorAll('table')].some(t=>nonempty(t,'caption') && t.querySelectorAll('th').length>=2 && [...t.rows].filter(r=>r.querySelectorAll('td').length>=2 && [...r.querySelectorAll('td')].every(e=>textOf(e))).length>=2));
+const video = rule('Додайте відео з джерелом src та атрибутом controls.', d=>[...d.querySelectorAll('video[controls]')].some(e=>e.getAttribute('src')?.trim() || [...e.querySelectorAll('source[src]')].some(s=>s.getAttribute('src').trim())));
+const email = rule('Додайте обов’язкове поле email із name та пов’язаним підписом <label>.', d=>[...d.querySelectorAll('form input[type=email][required][name]')].some(e=>e.name.trim() && [...e.labels].some(label=>textOf(label))));
+const select = rule('Додайте список <select> з name, підписом і щонайменше двома варіантами.', d=>[...d.querySelectorAll('form select[name]')].some(e=>e.name.trim() && [...e.labels].some(label=>textOf(label)) && [...e.options].filter(o=>textOf(o)).length>=2));
+const submit = rule('Додайте до форми кнопку <button type="submit"> з текстом.', d=>nonempty(d,'form button[type=submit]'));
+const structure = rule('Додайте <!doctype html>, <html lang="uk">, <head> із <title> та <body>.', (d, s)=>d.doctype?.name==='html' && /<html\b/i.test(s) && d.documentElement.lang==='uk' && /<head[\s>]/i.test(s) && nonempty(d,'head title') && /<body[\s>]/i.test(s));
+const hasLink = (scope,url) => [...scope.querySelectorAll('a[href]')].some(a=>a.getAttribute('href').trim()===url && textOf(a));
+const hasCss = (d, s, prop) => [...d.querySelectorAll('style')].some(st => prop.test(st.textContent)) || prop.test(s);
+
+const lessons = [
+{title:'Будова HTML-сторінки',short:'Будова сторінки',intro:'Створіть першу сторінку й побачте, як браузер читає HTML.',theory:'У `<head>` міститься інформація про документ. Текст із `<title>` бачимо на вкладці браузера. У `<body>` міститься видимий вміст сторінки.',task:'Запишіть назву сторінки у `<title>`, а в `<body>` додайте заголовок `<h1>` і абзац `<p>` на обрану тему.',start:markup('','  <!-- Тут буде вміст сторінки -->'),hint:'Знайдіть порожній <title>. Заголовок і абзац мають бути між <body> та </body>.',sample:markup('Моя сторінка','  <h1>Вітаю в HTML!</h1>\n  <p>Це моя перша вебсторінка.</p>'),rules:[structure,heading,paragraph]},
+{title:'Заголовки, абзаци й виділення',short:'Текст і заголовки',intro:'Поділіть текст на зрозумілі частини й виділіть головне.',theory:'`<h1>` називає сторінку, `<h2>` називає розділ, `<p>` оформлює абзац. `<strong>` позначає важливий текст, а `<em>` робить смисловий наголос.',task:'Додайте підзаголовок `<h2>` та абзац. У ньому виділіть важливе слово через `<strong>` і зробіть наголос через `<em>`.',start:'<h1>Наш вебгурток</h1>\n',hint:'Вкладіть strong та em всередину абзацу. Закривайте вкладений тег перед зовнішнім.',sample:'<h1>Наш вебгурток</h1>\n<h2>Перша зустріч</h2>\n<p>Візьміть <strong>зошит</strong> і приходьте <em>вчасно</em>.</p>',rules:[rule('Додайте підзаголовок <h2>.',d=>nonempty(d,'h2')),rule('В абзаці використайте <strong> і <em> з текстом.',d=>[...d.querySelectorAll('p')].some(p=>nonempty(p,'strong')&&nonempty(p,'em')))]},
+{title:'Марковані й нумеровані списки',short:'Списки',intro:'Оформіть перелік матеріалів і послідовність дій.',theory:'`<ul>` створює список із маркерами, `<ol>` нумерує кроки. Кожен пункт має тег `<li>`.',task:'Створіть маркований список із двох матеріалів та нумерований список із двох дій.',start:'<h1>Перший день гуртка</h1>\n<h2>Що підготувати</h2>\n\n<h2>Що робитимемо</h2>\n',hint:'Кожен пункт записують між <li> та </li>, а всі пункти вкладають в один список.',sample:'<h2>Що підготувати</h2>\n<ul>\n  <li>Зошит</li>\n  <li>Олівець</li>\n</ul>\n<h2>Що робитимемо</h2>\n<ol>\n  <li>Відкриємо редактор</li>\n  <li>Створимо сторінку</li>\n</ol>',rules:['ul','ol'].map(tag=>rule('Додайте <'+tag+'> з двома заповненими пунктами <li>.',d=>[...d.querySelectorAll(tag)].some(e=>[...e.children].filter(li=>li.tagName==='LI'&&textOf(li)).length>=2)))},
+{title:'Посилання й навігація',short:'Посилання',intro:'Зробіть перехід до розділу та посилання на інший HTML-файл.',theory:'У `<a href="…">` атрибут `href` задає адресу. `#plan` веде до елемента з `id="plan"` на цій сторінці. `program.html` веде до сусіднього файлу.',task:'Додайте посилання на розділ «План зустрічі» та окреме посилання на `program.html`. Перехід до файлу запрацює у фінальному проєкті.',start:'<h1>Вебгурток</h1>\n<nav>\n  <!-- Додайте два посилання -->\n</nav>\n<p>Ласкаво просимо на першу зустріч.</p>\n<h2 id="plan">План зустрічі</h2>\n<p>Зберемо меню з трьох посилань.</p>',hint:'У першому href потрібна решітка, у другому — ім’я файлу з розширенням .html.',sample:'<nav>\n  <a href="#plan">План зустрічі</a>\n  <a href="program.html">Програма</a>\n</nav>\n<h2 id="plan">План зустрічі</h2>',rules:[rule('Додайте посилання href="#plan" та збережіть елемент id="plan".',d=>hasLink(d,'#plan')&&d.getElementById('plan')),rule('Додайте посилання href="program.html" з текстом.',d=>hasLink(d,'program.html'))]},
+{title:'Зображення та підпис',short:'Зображення',intro:'Вставте ілюстрацію та опишіть її для читачів.',theory:'`<img>` має адресу `src` і текстовий опис `alt`. До ілюстрації у `<figure>` можна додати видимий підпис `<figcaption>`.',task:'Вставте навчальне зображення `map.webp`, заповніть `alt` і додайте видимий підпис.',start:'<h1>Карта сайту</h1>\n<figure>\n  <!-- Тут зображення й підпис -->\n</figure>',hint:'Файл map.webp вже є в тренажері. Опишіть у alt, що зображено на схемі.',sample:'<figure>\n  <img src="map.webp" alt="Три сторінки: головна, програма і запис" width="480">\n  <figcaption>Схема сторінок вебгуртка</figcaption>\n</figure>',rules:[image,rule('Розмістіть зображення map.webp і підпис <figcaption> в одному <figure>.',d=>[...d.querySelectorAll('figure')].some(f=>f.querySelector('img[src="map.webp"]')&&nonempty(f,'figcaption')))]},
+{title:'Таблиця для розкладу',short:'Таблиці',intro:'Подайте розклад зустрічей у рядках і стовпцях.',theory:'`<table>` об’єднує таблицю, `<caption>` називає її. У кожному рядку `<tr>` є комірки заголовків `<th>` або комірки даних `<td>`.',task:'Додайте підпис таблиці, два заголовки стовпців і щонайменше два рядки даних із двома комірками.',start:'<h1>Програма гуртка</h1>\n<table>\n  <tr>\n    <th scope="col">День</th>\n    <th scope="col">Тема</th>\n  </tr>\n  <!-- Додайте підпис і дані -->\n</table>',hint:'Поставте caption відразу після відкривального table. Для кожної зустрічі створіть окремий tr.',sample:'<table>\n  <caption>Розклад зустрічей</caption>\n  <tr><th scope="col">День</th><th scope="col">Тема</th></tr>\n  <tr><td>Понеділок</td><td>Перші теги</td></tr>\n  <tr><td>Середа</td><td>Навігація</td></tr>\n</table>',rules:[table]},
+{title:'Відео на сторінці',short:'Відео',intro:'Додайте короткий ролик і перевірте, як працює програвач.',theory:'`<video>` показує відеофайл. `controls` вмикає кнопки програвача, а `src` задає шлях до відео. `poster` задає заставку.',task:'Вставте `demo.mp4` із кнопками керування та заставкою `map.webp`. У перегляді запустіть відео.',start:'<h1>Як працює навігація</h1>\n<p>На відео показано три сторінки майбутнього сайту.</p>\n',hint:'Файли demo.mp4 і map.webp вже підготовлені. Ролик триває 6 секунд і показує схему переходу без звуку.',sample:'<video src="demo.mp4" poster="map.webp" width="480" controls>\n  Ваш браузер не підтримує відео.\n</video>',rules:[video,rule('Укажіть demo.mp4 як джерело, а map.webp як заставку.',d=>[...d.querySelectorAll('video[poster="map.webp"]')].some(v=>v.getAttribute('src')==='demo.mp4'||v.querySelector('source[src="demo.mp4"]')))]},
+{title:'Форма запису',short:'Форми',intro:'Побудуйте форму та спробуйте вбудовану перевірку браузера.',theory:'`<form>` групує поля. `for` у `<label>` має збігатися з `id` поля. `type="email"` перевіряє формат, `required` вимагає заповнення, а `name` називає поле.',task:'Додайте обов’язкове поле email, список із двома варіантами та кнопку. Перевірте спочатку порожню форму, а потім введіть `test@example.com`.',start:'<h1>Запис до гуртка</h1>\n<form>\n  <label for="email">Тестова адреса</label>\n  <input id="email" name="email">\n  <!-- Додайте список і кнопку -->\n</form>',hint:'Додайте type="email" і required. Підпишіть select через label. Навчальна форма перевіряє поля й показує повідомлення локально.',sample:'<form>\n  <p><label for="email">Тестова адреса</label>\n  <input id="email" name="email" type="email" required></p>\n  <p><label for="topic">Тема</label>\n  <select id="topic" name="topic">\n    <option>Зображення</option>\n    <option>Відео</option>\n  </select></p>\n  <button type="submit">Перевірити запис</button>\n</form>',rules:[email,select,submit]},
+{title:'Гнучкі блоки (Flexbox)',short:'Гнучкі блоки',intro:'Розмістіть картки гуртка в один ряд із відступами та адаптивним перенесенням.',theory:'Властивість `display: flex` для контейнера (наприклад, `<div class="cards">`) шикує вкладені блоки в рядок. `gap` задає проміжок між ними, а `flex-wrap: wrap` дозволяє карткам переноситися на новий рядок на вузьких екранах.',task:'У тезі `<style>` задайте для `.cards` властивості `display: flex` та `gap: 12px`. Усередині `<div class="cards">` додайте щонайменше три картки `<article class="card">` із заголовком і коротким описом.',start:'<style>\n  .cards {\n    /* Додайте display: flex та gap */\n  }\n  .card {\n    flex: 1 1 140px;\n    padding: 12px;\n    border: 1px solid #8da4a5;\n    border-radius: 8px;\n    background: #f2f7f7;\n  }\n</style>\n<h1>Напрями вебгуртка</h1>\n<div class="cards">\n  <article class="card">\n    <h2>HTML</h2>\n    <p>Будова та теги сторінки.</p>\n  </article>\n  <!-- Додайте ще дві картки -->\n</div>',hint:'Допишіть усередині .cards рядки display: flex; gap: 12px; flex-wrap: wrap; та скопіюйте ще два блоки <article class="card"> з новим текстом.',sample:'<style>\n  .cards {\n    display: flex;\n    gap: 12px;\n    flex-wrap: wrap;\n  }\n  .card {\n    flex: 1 1 140px;\n    padding: 12px;\n    border: 1px solid #8da4a5;\n    border-radius: 8px;\n    background: #f2f7f7;\n  }\n</style>\n<h1>Напрями вебгуртка</h1>\n<div class="cards">\n  <article class="card">\n    <h2>HTML</h2>\n    <p>Будова та теги сторінки.</p>\n  </article>\n  <article class="card">\n    <h2>CSS</h2>\n    <p>Кольори, шрифти та сітка.</p>\n  </article>\n  <article class="card">\n    <h2>Проєкт</h2>\n    <p>Власний сайт із трьох сторінок.</p>\n  </article>\n</div>',rules:[
+  rule('Задайте в CSS властивість display: flex.', (d,s)=>hasCss(d,s,/display\s*:\s*flex/i)),
+  rule('Задайте в CSS проміжок gap між блоками.', (d,s)=>hasCss(d,s,/gap\s*:\s*[^;\}]+/i)),
+  rule('Розмістіть у контейнері .cards щонайменше три заповнені картки .card.', d=>[...d.querySelectorAll('.cards')].some(c=>[...c.querySelectorAll('.card')].filter(card=>textOf(card)).length>=3))
+]}
+];
+
+const filenames=['index.html','program.html','join.html'];
+const navNames=['Головна','Програма','Запис'];
+const navigation='<nav>\n'+filenames.map((name,i)=>'  <a href="'+name+'">'+navNames[i]+'</a>').join('\n')+'\n</nav>';
+const project = [
+{title:'Головна',task:'У `index.html` додайте заголовок, короткий абзац, зображення з `alt` і меню з трьох посилань.',start:markup('Головна','<header>\n  <!-- Заголовок і меню -->\n</header>\n<main>\n  <!-- Опис і зображення -->\n</main>'),sample:navigation+'\n<h1>Вебгурток</h1>\n<p>Щотижня створюємо нові вебсторінки.</p>\n<img src="map.webp" alt="Схема трьох сторінок гуртка" width="480">',rules:[paragraph,image]},
+{title:'Програма',task:'У `program.html` додайте заголовок, меню, таблицю з двома зустрічами й відео з кнопками керування.',start:markup('Програма','<header>\n  <h1>Програма гуртка</h1>\n  <!-- Меню -->\n</header>\n<main>\n  <!-- Таблиця і відео -->\n</main>'),sample:navigation+'\n'+lessons[5].sample+'\n'+lessons[6].sample,rules:[table,video]},
+{title:'Запис',task:'У `join.html` додайте заголовок, меню й форму з полем email, списком тем і кнопкою.',start:markup('Запис','<header>\n  <h1>Запис до гуртка</h1>\n  <!-- Меню -->\n</header>\n<main>\n  <!-- Форма -->\n</main>'),sample:navigation+'\n'+lessons[7].sample,rules:[email,select,submit]}
+];
+const navigationRule = rule('Додайте в <nav> три посилання: index.html, program.html і join.html.',d=>[...d.querySelectorAll('nav')].some(n=>filenames.every(file=>hasLink(n,file))));
+
+const projectId=lessons.length;
+const parser=new DOMParser();
+const storageKey='html-laboratory-uk-v3';
+let storageWorks=true;
+let state={work:{},done:{},lesson:0,page:0,student:null};
+try {
+  const saved=JSON.parse(localStorage.getItem(storageKey));
+  if(saved && saved.work && saved.done) state={...state,...saved};
+  localStorage.setItem(storageKey,JSON.stringify(state));
+} catch {storageWorks=false;}
+
+const note=()=>{$('storage-note').textContent=storageWorks?'Чернетки, дані учня та прогрес зберігаються в цьому браузері.':'У режимі вбудованого вікна Google Сайту прогрес зберігається до оновлення сторінки.';};
+function save(){
+  if(storageWorks) try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {storageWorks=false;}
+  note();
+}
+
+function updateStudentUI(){
+  if(state.student && state.student.surname && state.student.name && state.student.className){
+    $('welcome-modal').hidden=true;
+    $('student-badge').hidden=false;
+    $('badge-text').textContent=`${state.student.surname} ${state.student.name} (${state.student.className})`;
+  } else {
+    $('welcome-modal').hidden=false;
+    $('student-badge').hidden=true;
+  }
+}
+
+function openStudentModal(){
+  if(state.student){
+    $('student-surname').value=state.student.surname||'';
+    $('student-name').value=state.student.name||'';
+    $('student-class').value=state.student.className||'';
+  }
+  $('student-error').hidden=true;
+  $('welcome-modal').hidden=false;
+  $('student-surname').focus();
+}
+
+$('student-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const surname=$('student-surname').value.trim();
+  const name=$('student-name').value.trim();
+  const className=$('student-class').value.trim();
+  if(!surname || !name || !className){
+    $('student-error').textContent='Будь ласка, заповніть прізвище, ім’я та клас.';
+    $('student-error').hidden=false;
+    return;
+  }
+  state.student={surname, name, className};
+  save();
+  updateStudentUI();
+});
+$('edit-student-btn').onclick=openStudentModal;
+
+function inProject(){return state.lesson===projectId;}
+function active(){return inProject()?project[state.page]:lessons[state.lesson];}
+function key(){return inProject()?filenames[state.page]:String(state.lesson);}
+function source(id){return state.work[id] ?? (filenames.includes(id)?project[filenames.indexOf(id)].start:lessons[Number(id)].start);}
+function button(label, action, className='btn'){
+  const b=document.createElement('button');
+  b.className=className;
+  b.textContent=label;
+  b.onclick=action;
+  return b;
+}
+function getCompletedCount(){
+  return [...lessons.keys(),projectId].filter(i=>state.done[i]).length;
+}
+function updateProgress(){
+  const total=projectId+1;
+  const done=getCompletedCount();
+  $('progress').max=total;
+  $('progress').value=done;
+  $('progress-label').textContent=done+' / '+total;
+  $('menu').querySelectorAll('button').forEach((b,i)=>b.lastElementChild.textContent=state.done[i]?'✓':'');
+}
+function maxUnlockedLesson(){
+  for(let i=0;i<=projectId;i++){
+    if(!state.done[i]) return i;
+  }
+  return projectId;
+}
+function navigate(i,page=0,focus=false){
+  if(i > maxUnlockedLesson()) return;
+  state.lesson=i;
+  state.page=page;
+  save();
+  render();
+  if(focus) $('title').focus({preventScroll:false});
+}
+function render(){
+  const item=active();
+  const final=inProject();
+  const menuTitle=document.createElement('h2');
+  menuTitle.textContent='Зміст курсу';
+  $('menu').replaceChildren(menuTitle);
+  const unlocked=maxUnlockedLesson();
+  [...lessons,{short:'Фінальний проєкт'}].forEach((l,i)=>{
+    const b=button('',()=>navigate(i,0,true),i===projectId?'project-nav':'');
+    const n=document.createElement('span'), label=document.createElement('span'), done=document.createElement('span');
+    n.className='num';
+    n.textContent=String(i+1).padStart(2,'0');
+    label.textContent=l.short;
+    done.className='done';
+    if(i===state.lesson)b.setAttribute('aria-current','true');
+    if(i>unlocked){
+      b.disabled=true;
+      b.title='Спочатку виконайте попередню тему';
+    }
+    b.append(n,label,done);
+    $('menu').append(b);
+  });
+  updateProgress();
+  $('eyebrow').textContent=final?'Фінальний проєкт':'Модуль '+String(state.lesson+1).padStart(2,'0');
+  $('title').textContent=final?'Мій трьохсторінковий сайт':item.title;
+  $('title').tabIndex=-1;
+  $('intro').textContent=final?'Створіть сайт для улюбленого гуртка або шкільної події. Оформіть три сторінки й перевірте, як працює меню.':item.intro;
+  $('theory').innerHTML=explain(final?'Усі три файли лежать в одній папці. На кожній сторінці зробіть однакове меню `<nav>` із посиланнями на `index.html`, `program.html` і `join.html`.':item.theory);
+  $('task').innerHTML=explain(item.task);
+  $('hint').textContent=final?'Вставте приклад усередину <body> і замініть тексти своїми. Залиште один головний заголовок на сторінці та перевірте переходи в правій панелі.':item.hint;
+  $('sample').textContent=item.sample;
+  $('hint-box').open=false;
+  $('tabs').hidden=!final;
+  $('tabs').replaceChildren();
+  if(final) filenames.forEach((file,i)=>{
+    const tab=button(file,()=>navigate(projectId,i));
+    tab.title=navNames[i];
+    if(i===state.page)tab.setAttribute('aria-current','true');
+    $('tabs').append(tab);
+  });
+  $('filename').textContent=final?key():(state.lesson===0?'index.html':'Фрагмент HTML');
+  $('code').value=source(key());
+  $('prev').disabled=state.lesson===0;
+  $('next').disabled=final || !state.done[state.lesson];
+  $('next').textContent=state.lesson===projectId-1?'До фінального проєкту':'Наступна тема';
+  const allCompleted = getCompletedCount() === (projectId + 1);
+  $('open-cert-sidebar').disabled = !allCompleted;
+  $('open-cert-sidebar').title = allCompleted ? 'Відкрити іменний сертифікат' : 'Спочатку виконайте всі теми та фінальний проєкт';
+  $('download').hidden=!final;
+  $('open-cert-bottom').hidden=!final;
+  $('open-cert-bottom').disabled = !allCompleted;
+  $('open-cert-bottom').title = allCompleted ? 'Відкрити іменний сертифікат' : 'Спочатку виконайте всі теми та фінальний проєкт';
+  $('project-help').hidden=!final;
+  $('check').textContent=final?'Перевірити всі сторінки':'Перевірити';
+  $('feedback').hidden=true;
+  drawPreview();
+}
+
+const previewCss='body{font:16px/1.55 system-ui;color:#17292a;margin:20px;overflow-wrap:anywhere}img,video{max-width:100%;height:auto}figure{margin:1em 0}table{border-collapse:collapse}td,th{padding:6px 10px;border:1px solid #8da4a5;text-align:left}nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}a{color:#126052}input,select,button{font:inherit;max-width:100%}label{padding-right:5px}';
+function formDemo(){
+  document.addEventListener('submit',event=>{
+    event.preventDefault();
+    const form=event.target;
+    let status=form.querySelector('[data-html-lab-status]');
+    if(!status){
+      status=document.createElement('p');
+      status.setAttribute('role','status');
+      status.setAttribute('data-html-lab-status','');
+      form.append(status);
+    }
+    status.textContent='Поля заповнено правильно. Це навчальна форма. Дані залишаються на цій сторінці.';
+  });
+}
+const nonce=crypto.randomUUID?.().replaceAll('-','') || Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+function previewNavigation(){
+  document.addEventListener('click',event=>{
+    const anchor=event.target.closest('a[href]');
+    if(!anchor)return;
+    const href=anchor.getAttribute('href').trim();
+    if(href.startsWith('#')){
+      event.preventDefault();
+      document.getElementById(href.slice(1))?.scrollIntoView();
+      return;
+    }
+    event.preventDefault();
+    parent.postMessage({type:'html-lab-nav',href},'*');
+  });
+}
+function drawPreview(){
+  const d=parser.parseFromString(source(key()),'text/html');
+  d.querySelectorAll('script,iframe,object,embed,base,link,meta[http-equiv],template').forEach(e=>e.remove());
+  const banner=d.createElement('meta');
+  banner.httpEquiv='Content-Security-Policy';
+  banner.content="default-src 'none'; img-src data: https:; media-src data: https:; style-src 'unsafe-inline'; script-src 'nonce-"+nonce+"'; form-action 'none'; base-uri 'none'";
+  d.head.prepend(banner);
+  const style=d.createElement('style');
+  style.textContent=previewCss;
+  d.head.append(style);
+  d.querySelectorAll('img[src],video[src],video[poster],source[src]').forEach(e=>{
+    for(const attribute of ['src','poster']){
+      const path=e.getAttribute(attribute)?.trim().replace(/^\.\//,'');
+      if(Object.hasOwn(media,path))e.setAttribute(attribute,media[path]);
+    }
+  });
+  const script=d.createElement('script');
+  script.setAttribute('nonce',nonce);
+  script.textContent='('+formDemo.toString()+')();('+previewNavigation.toString()+')();';
+  d.body.append(script);
+  $('preview').srcdoc='<!doctype html>'+d.documentElement.outerHTML;
+}
+
+function showFeedback(groups){
+  const area=$('feedback');
+  area.replaceChildren();
+  const count=groups.reduce((n,g)=>n+g.issues.length,0);
+  const msg=document.createElement('p');
+  msg.className=count?'needs':'ok';
+  msg.textContent=count?'Ще є що допрацювати.':'Усі вимоги виконано! '+(inProject()?'Перевірте переходи в меню, завантажте сайт або отримайте сертифікат!':'Можна переходити до наступної теми.');
+  area.append(msg);
+  if(count){
+    const list=document.createElement('ul');
+    groups.forEach(({name,issues})=>issues.forEach(issue=>{
+      const li=document.createElement('li');
+      li.textContent=(name?name+' · ':'')+issue;
+      list.append(li);
+    }));
+    area.append(list);
+  }
+  area.hidden=false;
+  return count===0;
+}
+function evaluate(rules,code){
+  const d=parser.parseFromString(code,'text/html');
+  return rules.filter(r=>!r.test(d,code)).map(r=>r.label);
+}
+function check(){
+  drawPreview();
+  const groups=inProject()?project.map((p,i)=>({
+    name:filenames[i],issues:evaluate([structure,heading,navigationRule,...p.rules],source(filenames[i]))
+  })):[{issues:evaluate(active().rules,source(key()))}];
+  const passed=showFeedback(groups);
+  state.done[state.lesson]=passed;
+  save();
+  render();
+  showFeedback(groups);
+  if(passed && inProject()){
+    const btn=document.createElement('button');
+    btn.className='btn primary';
+    btn.style.marginTop='10px';
+    btn.textContent='Відкрити мій сертифікат';
+    btn.onclick=openCertificateModal;
+    $('feedback').append(btn);
+  }
+}
+
+function renderCertificateCanvas(){
+  const canvas=$('cert-canvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width, H=canvas.height;
+
+  const grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,'#0f1c24');
+  grad.addColorStop(0.5,'#162a33');
+  grad.addColorStop(1,'#102124');
+  ctx.fillStyle=grad;
+  ctx.fillRect(0,0,W,H);
+
+  const rad=ctx.createRadialGradient(W*0.85,H*0.15,20,W*0.85,H*0.15,480);
+  rad.addColorStop(0,'rgba(216,248,131,0.16)');
+  rad.addColorStop(1,'rgba(216,248,131,0)');
+  ctx.fillStyle=rad;
+  ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle='#d8f883';
+  ctx.lineWidth=4;
+  ctx.strokeRect(32,32,W-64,H-64);
+
+  ctx.strokeStyle='rgba(216,248,131,0.35)';
+  ctx.lineWidth=1.5;
+  ctx.strokeRect(46,46,W-92,H-92);
+
+  const corners=[[32,32],[W-32,32],[32,H-32],[W-32,H-32]];
+  ctx.fillStyle='#d8f883';
+  corners.forEach(([cx,cy])=>{
+    ctx.beginPath();
+    ctx.arc(cx,cy,7,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  ctx.fillStyle='#d8f883';
+  ctx.beginPath();
+  ctx.roundRect(W/2-46,82,92,42,10);
+  ctx.fill();
+  ctx.fillStyle='#10191f';
+  ctx.font='700 24px ui-monospace, Consolas, monospace';
+  ctx.textAlign='center';
+  ctx.fillText('</>',W/2,111);
+
+  ctx.fillStyle='#b0c3c9';
+  ctx.font='600 18px system-ui, sans-serif';
+  ctx.fillText('ЛІЦЕЙ № 160 ДАРНИЦЬКОГО РАЙОНУ М. КИЄВА',W/2,162);
+
+  ctx.fillStyle='#f1f6f5';
+  ctx.font='800 58px system-ui, sans-serif';
+  ctx.fillText('СЕРТИФІКАТ',W/2,235);
+
+  ctx.fillStyle='#d8f883';
+  ctx.font='600 21px system-ui, sans-serif';
+  ctx.fillText('ПРО УСПІШНЕ ЗАВЕРШЕННЯ ІНТЕРАКТИВНОГО ПРАКТИКУМУ',W/2,276);
+
+  ctx.fillStyle='#b0c3c9';
+  ctx.font='400 20px system-ui, sans-serif';
+  ctx.fillText('Цим засвідчується, що учень / учениця',W/2,338);
+
+  const fullName = state.student ? `${state.student.surname} ${state.student.name}` : 'Учень / Учениця';
+  const classLabel = state.student ? `Клас: ${state.student.className}` : '';
+
+  ctx.fillStyle='#ffffff';
+  ctx.font='700 46px system-ui, sans-serif';
+  ctx.fillText(fullName,W/2,402);
+
+  const nameWidth=Math.min(Math.max(ctx.measureText(fullName).width+80, 380), 860);
+  ctx.strokeStyle='rgba(216,248,131,0.55)';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(W/2-nameWidth/2,420);
+  ctx.lineTo(W/2+nameWidth/2,420);
+  ctx.stroke();
+
+  if(classLabel){
+    ctx.fillStyle='#d8f883';
+    ctx.font='600 24px system-ui, sans-serif';
+    ctx.fillText(classLabel,W/2,462);
+  }
+
+  ctx.fillStyle='#d5e4e6';
+  ctx.font='400 22px system-ui, sans-serif';
+  ctx.fillText('успішно опанував(ла) основи веброзробки у тренажері',W/2,520);
+  ctx.fillStyle='#ffffff';
+  ctx.font='700 25px system-ui, sans-serif';
+  ctx.fillText('«HTML Лабораторія: від першого тегу до власного вебсайту»',W/2,556);
+
+  const doneCount=getCompletedCount();
+  const totalCount=projectId+1;
+  ctx.fillStyle='rgba(35,57,65,0.9)';
+  ctx.strokeStyle='#4d6343';
+  ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.roundRect(W/2-210,586,420,44,22);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle='#d8f883';
+  ctx.font='600 19px ui-monospace, Consolas, monospace';
+  ctx.fillText(`Виконано завдань: ${doneCount} із ${totalCount} (${Math.round(doneCount/totalCount*100)}%)`,W/2,615);
+
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const codeId='HTML-'+Math.abs(fullName.split('').reduce((a,c)=>a+c.charCodeAt(0),0)).toString(16).toUpperCase().padStart(4,'0')+'-'+doneCount;
+
+  ctx.textAlign='left';
+  ctx.fillStyle='#b0c3c9';
+  ctx.font='500 18px system-ui, sans-serif';
+  ctx.fillText(`Дата видачі: ${dateStr}`,95,745);
+  ctx.fillText(`Код перевірки: ${codeId}`,95,775);
+
+  ctx.textAlign='right';
+  ctx.fillStyle='#d8f883';
+  ctx.font='700 19px system-ui, sans-serif';
+  ctx.fillText('Кабінет інформатики',W-95,745);
+  ctx.fillStyle='#b0c3c9';
+  ctx.font='400 17px system-ui, sans-serif';
+  ctx.fillText('Зараховано в практикумі HTML/CSS',W-95,775);
+}
+
+function openCertificateModal(){
+  if(!state.student || !state.student.surname){
+    openStudentModal();
+    return;
+  }
+  if(getCompletedCount() < (projectId + 1)) return;
+  renderCertificateCanvas();
+  const done=getCompletedCount();
+  const total=projectId+1;
+  $('cert-status-note').textContent = done===total
+    ? 'Вітаємо! Ви виконали всі модулі та фінальний проєкт на 100%.'
+    : `Поточний прогрес: виконано ${done} із ${total} завдань. Ви можете завершити решту тем, щоб у сертифікаті було 100%.`;
+  $('cert-modal').hidden=false;
+}
+
+$('open-cert-sidebar').onclick=openCertificateModal;
+$('open-cert-bottom').onclick=openCertificateModal;
+$('close-cert').onclick=()=>{$('cert-modal').hidden=true;};
+
+$('download-cert-png').onclick=()=>{
+  const canvas=$('cert-canvas');
+  const link=document.createElement('a');
+  const safeSurname=(state.student?.surname||'Uchen').replace(/[^a-zA-Zа-яА-ЯіІїЇєЄґҐ0-9_-]/g,'_');
+  link.download=`Sertyfikat_HTML_${safeSurname}.png`;
+  link.href=canvas.toDataURL('image/png');
+  document.body.append(link);
+  link.click();
+  link.remove();
+};
+
+$('print-cert-btn').onclick=()=>{
+  const dataUrl=$('cert-canvas').toDataURL('image/png');
+  const win=window.open('','_blank');
+  if(win){
+    win.document.write(`<!doctype html><html><head><title>Сертифікат HTML</title><style>body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#fff}img{max-width:100%;height:auto}@media print{@page{size:landscape;margin:0}body{margin:0}}</style></head><body><img src="${dataUrl}" onload="window.print();window.close()"></body></html>`);
+    win.document.close();
+  } else {
+    window.print();
+  }
+};
+
+function binary(base64){return Uint8Array.from(atob(base64),c=>c.charCodeAt(0));}
+const utf8=new TextEncoder();
+const crcTable=Uint32Array.from({length:256},(_,i)=>{
+  for(let k=0;k<8;k++)i=i&1?(i>>>1)^0xedb88320:i>>>1;
+  return i>>>0;
+});
+function crc32(bytes){
+  let sum=0xffffffff;
+  for(const byte of bytes)sum=(sum>>>8)^crcTable[(sum^byte)&255];
+  return (sum^0xffffffff)>>>0;
+}
+function record(size,fields){
+  const bytes=new Uint8Array(size);
+  const view=new DataView(bytes.buffer);
+  fields.forEach(([offset,value,width=2])=>width===4?view.setUint32(offset,value,true):view.setUint16(offset,value,true));
+  return bytes;
+}
+function zip(files){
+  const local=[],central=[];
+  let offset=0,centralSize=0;
+  for(const [name,content] of Object.entries(files)){
+    const filename=utf8.encode(name);
+    const bytes=typeof content==='string'?utf8.encode(content):content;
+    const size=bytes.length;
+    const crc=crc32(bytes);
+    const header=record(30,[[0,0x04034b50,4],[4,20],[12,33],[14,crc,4],[18,size,4],[22,size,4],[26,filename.length]]);
+    const entry=record(46,[[0,0x02014b50,4],[4,20],[6,20],[14,33],[16,crc,4],[20,size,4],[24,size,4],[28,filename.length],[42,offset,4]]);
+    local.push(header,filename,bytes);
+    central.push(entry,filename);
+    offset+=header.length+filename.length+size;
+    centralSize+=entry.length+filename.length;
+  }
+  const end=record(22,[[0,0x06054b50,4],[8,central.length/2],[10,central.length/2],[12,centralSize,4],[16,offset,4]]);
+  return new Blob([...local,...central,end],{type:'application/zip'});
+}
+function exportPage(file){
+  const d=parser.parseFromString(source(file),'text/html');
+  const style=d.createElement('style');
+  style.textContent=previewCss;
+  d.head.append(style);
+  d.querySelectorAll('form').forEach(form=>form.setAttribute('action','#'));
+  if(d.querySelector('form')){
+    const script=d.createElement('script');
+    script.textContent='('+formDemo.toString()+')();';
+    d.body.append(script);
+  }
+  return '<!doctype html>\n'+d.documentElement.outerHTML;
+}
+function download(){
+  const files=Object.fromEntries(filenames.map(file=>[file,exportPage(file)]));
+  Object.entries(originalMedia).forEach(([name,data])=>{files[name]=binary(data);});
+  const studentInfo = state.student ? `Автор проєкту: ${state.student.surname} ${state.student.name}, клас ${state.student.className}\n` : '';
+  files['README.txt']=studentInfo+'Розпакуйте архів і відкрийте index.html у браузері.\nФайли map.webp і demo.mp4 потрібні для прикладів зображення й відео.\nЕкспорт додає базові стилі та повідомлення для тестової форми.\nФорма працює локально. Використовуйте тестові дані, наприклад test@example.com.\n';
+  const url=URL.createObjectURL(zip(files));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='mii-html-sait.zip';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+let renderedTimer;
+$('code').addEventListener('input',()=>{
+  state.work[key()]=$('code').value;
+  if(state.done[state.lesson]){
+    delete state.done[state.lesson];
+    $('next').disabled=true;
+    const unlocked=maxUnlockedLesson();
+    $('menu').querySelectorAll('button').forEach((b,i)=>{ b.disabled = i > unlocked; });
+    $('open-cert-sidebar').disabled = true;
+    $('open-cert-bottom').disabled = true;
+  }
+  $('feedback').hidden=true;
+  save();
+  updateProgress();
+  clearTimeout(renderedTimer);
+  renderedTimer=setTimeout(drawPreview,230);
+});
+$('code').addEventListener('keydown',e=>{
+  if(e.key==='Enter' && (e.ctrlKey||e.metaKey)){e.preventDefault();drawPreview();}
+});
+$('run').onclick=drawPreview;
+$('check').onclick=check;
+$('prev').onclick=()=>navigate(state.lesson-1,0,true);
+$('next').onclick=()=>navigate(state.lesson+1,0,true);
+$('download').onclick=download;
+$('reset').onclick=()=>{
+  if($('code').value===active().start)return;
+  if(!confirm('Повернути початковий код у цьому файлі?'))return;
+  delete state.work[key()];
+  delete state.done[state.lesson];
+  save();
+  render();
+};
+window.addEventListener('message',event=>{
+  if(event.source!==$('preview').contentWindow || event.data?.type!=='html-lab-nav' || typeof event.data.href!=='string')return;
+  const n=filenames.indexOf(event.data.href.replace(/^\.\//,''));
+  if(inProject() && n>=0){navigate(projectId,n);return;}
+  const area=$('feedback');
+  area.textContent=n>=0?'Цей перехід можна перевірити у фінальному проєкті.':'У попередньому перегляді працюють переходи між файлами проєкту та до розділів сторінки.';
+  area.hidden=false;
+});
+
+// Панель швидкої вставки тегів та символів для зручності на смартфоні
+const quickSnippets=[
+  {label:'< >',insert:'<>',cursorOffset:1},
+  {label:'</>',insert:'</>',cursorOffset:2},
+  {label:'=""',insert:'=""',cursorOffset:2},
+  {label:'<h1>',insert:'<h1></h1>',cursorOffset:4},
+  {label:'<p>',insert:'<p></p>',cursorOffset:3},
+  {label:'<a>',insert:'<a href=""></a>',cursorOffset:9},
+  {label:'<li>',insert:'<li></li>',cursorOffset:4},
+  {label:'<img>',insert:'<img src="" alt="">',cursorOffset:10}
+];
+function insertSnippet(snip){
+  const ta=$('code');
+  const start=ta.selectionStart??ta.value.length;
+  const end=ta.selectionEnd??start;
+  const before=ta.value.slice(0,start);
+  const after=ta.value.slice(end);
+  ta.value=before+snip.insert+after;
+  const pos=start+(snip.cursorOffset??snip.insert.length);
+  ta.focus();
+  ta.setSelectionRange(pos,pos);
+  ta.dispatchEvent(new Event('input',{bubbles:true}));
+}
+quickSnippets.forEach(s=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='snippet-btn';
+  b.textContent=s.label;
+  b.title='Вставити '+s.insert;
+  b.addEventListener('click',()=>insertSnippet(s));
+  $('snippet-bar').append(b);
+});
+
+// Захист підказок та прикладів від копіювання
+const hintBox=$('hint-box');
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(evt=>{
+  hintBox.addEventListener(evt,e=>e.preventDefault());
+});
+$('code').addEventListener('paste',e=>{
+  const pasted=(e.clipboardData||window.clipboardData)?.getData('text')||'';
+  const norm=s=>s.replace(/\s+/g,' ').trim();
+  const sampleText=norm($('sample').textContent);
+  if(pasted && sampleText && norm(pasted)===sampleText){
+    e.preventDefault();
+    const area=$('feedback');
+    area.innerHTML='<p class="needs">Вставка готового прикладу вимкнена — спробуйте набрати теги самостійно!</p>';
+    area.hidden=false;
+  }
+});
+
+updateStudentUI();
+note();
+render();
+
+// Реєстрація Service Worker та кнопка встановлення PWA
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = $('install-pwa-btn');
+  if (btn) btn.hidden = false;
+});
+$('install-pwa-btn')?.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $('install-pwa-btn').hidden = true;
+});
+window.addEventListener('appinstalled', () => {
+  const btn = $('install-pwa-btn');
+  if (btn) btn.hidden = true;
+});
+</script>
+</body>
+</html>
